@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دلع كرشك - كفر الدوار</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Tahoma, Arial, sans-serif; background: #f5f5f5; padding-bottom: 100px; }
+        header { background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%); color: white; padding: 25px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        header h1 { font-size: 2.2em; margin-bottom: 8px; }
+        header .address { font-size: 0.85em; opacity: 0.95; margin: 8px 0; line-height: 1.4; }
+        .call-btn { display: inline-block; background: white; color: #d32f2f; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+        .search-bar { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .search-bar input { width: 100%; padding: 12px 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; }
+        .tabs { position: sticky; top: 0; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 50; overflow-x: auto; white-space: nowrap; }
+        .tabs::-webkit-scrollbar { height: 4px; }
+        .tabs::-webkit-scrollbar-thumb { background: #d32f2f; }
+        .tab { display: inline-block; padding: 15px 20px; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s; }
+        .tab.active { color: #d32f2f; border-bottom-color: #d32f2f; font-weight: bold; }
+        .menu { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .category { background: white; margin-bottom: 25px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .category h2 { background: #f44336; color: white; padding: 15px; font-size: 1.4em; }
+        .category-note { background: #fff3cd; padding: 10px 15px; color: #856404; font-size: 0.85em; border-right: 4px solid #ffc107; }
+        .item { padding: 15px; border-bottom: 1px solid #eee; }
+        .item:last-child { border: none; }
+        .item-name { font-weight: bold; font-size: 1.05em; margin-bottom: 5px; }
+        .item-desc { color: #666; font-size: 0.85em; margin-bottom: 10px; }
+        .sizes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .size-btn { padding: 8px 15px; border: 2px solid #d32f2f; background: white; color: #d32f2f; border-radius: 6px; cursor: pointer; font-weight: bold; transition: all 0.2s; }
+        .size-btn.selected { background: #d32f2f; color: white; }
+        .price-add { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .item-price { color: #d32f2f; font-weight: bold; font-size: 1.1em; }
+        .add-btn { background: #4caf50; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .add-btn:active { background: #45a049; }
+        .cart-float { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: white; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 15px; z-index: 100; cursor: pointer; }
+        .cart-count { background: #d32f2f; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .cart-total { font-weight: bold; color: #333; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; border-radius: 12px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; }
+        .modal-header { background: #d32f2f; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h2 { font-size: 1.3em; }
+        .close-btn { background: none; border: none; color: white; font-size: 1.8em; cursor: pointer; line-height: 1; }
+        .modal-body { padding: 20px; }
+        .cart-items { margin-bottom: 20px; }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .cart-item-name { flex: 1; }
+        .cart-item-price { font-weight: bold; color: #d32f2f; margin: 0 10px; }
+        .remove-btn { background: #f44336; color: white; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.85em; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; font-family: inherit; }
+        .form-group textarea { resize: vertical; min-height: 60px; }
+        .total-row { background: #f5f5f5; padding: 15px; border-radius: 8px; font-size: 1.2em; font-weight: bold; text-align: center; margin: 20px 0; }
+        .whatsapp-submit { background: #25d366; color: white; border: none; padding: 15px; border-radius: 8px; width: 100%; font-size: 1.1em; font-weight: bold; cursor: pointer; }
+        .whatsapp-submit:active { background: #22c55e; }
+        footer { background: #333; color: white; padding: 20px; text-align: center; margin-top: 40px; }
+        .hidden { display: none; }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6em; }
+            .tab { padding: 12px 15px; font-size: 0.9em; }
+            .cart-float { width: 90%; left: 5%; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍕 دلع كرشك</h1>
+        <div class="address">المراكبية المستجدة - شارع المنايفة بجوار مسجد الهدى والنور، كفر الدوار</div>
+        <a href="tel:01281126472" class="call-btn">📞 اتصل الآن: 01281126472</a>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="ابحث عن أي صنف..." oninput="filterItems()">
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="scrollToCategory('pizza')">بيتزا</div>
+        <div class="tab" onclick="scrollToCategory('fatayer')">فطائر</div>
+        <div class="tab" onclick="scrollToCategory('sandwich')">سندوتشات</div>
+        <div class="tab" onclick="scrollToCategory('crepe')">كريب</div>
+        <div class="tab" onclick="scrollToCategory('saroukh')">صاروخ القلبوظة</div>
+        <div class="tab" onclick="scrollToCategory('pasta')">مكرونات</div>
+        <div class="tab" onclick="scrollToCategory('extras')">إضافات</div>
+    </div>
+
+    <div class="menu">
+        <div class="category" id="pizza">
+            <h2>🍕 بيتزا عمك دلع</h2>
+            <div class="category-note">💡 يمكنك إضافة ربع كيلو موتزاريلا إضافية بـ 50 جنيه</div>
+            <div class="item" data-name="بيتزا مارجريتا"><div class="item-name">مارجريتا</div><div class="sizes"><button class="size-btn" data-price="60">وسط - 60ج</button><button class="size-btn" data-price="85">كبير - 85ج</button><button class="size-btn" data-price="140">جامبو - 140ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا سجق"><div class="item-name">سجق</div><div class="sizes"><button class="size-btn" data-price="70">وسط - 70ج</button><button class="size-btn" data-price="100">كبير - 100ج</button><button class="size-btn" data-price="150">جامبو - 150ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا مفروم"><div class="item-name">مفروم</div><div class="sizes"><button class="size-btn" data-price="80">وسط - 80ج</button><button class="size-btn" data-price="140">كبير - 140ج</button><button class="size-btn" data-price="220">جامبو - 220ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا بسطرمة"><div class="item-name">بسطرمة</div><div class="sizes"><button class="size-btn" data-price="80">وسط - 80ج</button><button class="size-btn" data-price="105">كبير - 105ج</button><button class="size-btn" data-price="170">جامبو - 170ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا فراخ"><div class="item-name">فراخ</div><div class="sizes"><button class="size-btn" data-price="80">وسط - 80ج</button><button class="size-btn" data-price="110">كبير - 110ج</button><button class="size-btn" data-price="180">جامبو - 180ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا تشيكن باربكيو أو رانش"><div class="item-name">تشيكن باربكيو أو رانش</div><div class="sizes"><button class="size-btn" data-price="90">وسط - 90ج</button><button class="size-btn" data-price="120">كبير - 120ج</button><button class="size-btn" data-price="190">جامبو - 190ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا فراخ+مشروم"><div class="item-name">فراخ + مشروم</div><div class="sizes"><button class="size-btn" data-price="85">وسط - 85ج</button><button class="size-btn" data-price="120">كبير - 120ج</button><button class="size-btn" data-price="180">جامبو - 180ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا عشاق الجبن"><div class="item-name">عشاق الجبن</div><div class="sizes"><button class="size-btn" data-price="70">وسط - 70ج</button><button class="size-btn" data-price="100">كبير - 100ج</button><button class="size-btn" data-price="150">جامبو - 150ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا ميكس لحوم"><div class="item-name">ميكس لحوم</div><div class="sizes"><button class="size-btn" data-price="85">وسط - 85ج</button><button class="size-btn" data-price="120">كبير - 120ج</button><button class="size-btn" data-price="190">جامبو - 190ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا تونة"><div class="item-name">تونة</div><div class="sizes"><button class="size-btn" data-price="140">وسط - 140ج</button><button class="size-btn" data-price="270">كبير - 270ج</button><button class="size-btn" data-price="380">جامبو - 380ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا فراخ+بسطرمة"><div class="item-name">فراخ + بسطرمة</div><div class="sizes"><button class="size-btn" data-price="90">وسط - 90ج</button><button class="size-btn" data-price="130">كبير - 130ج</button><button class="size-btn" data-price="180">جامبو - 180ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا فواكه البحر"><div class="item-name">فواكه البحر</div><div class="sizes"><button class="size-btn" data-price="140">وسط - 140ج</button><button class="size-btn" data-price="250">كبير - 250ج</button><button class="size-btn" data-price="335">جامبو - 335ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا جمبري"><div class="item-name">جمبري</div><div class="sizes"><button class="size-btn" data-price="120">وسط - 120ج</button><button class="size-btn" data-price="220">كبير - 220ج</button><button class="size-btn" data-price="320">جامبو - 320ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا استربس"><div class="item-name">استربس</div><div class="sizes"><button class="size-btn" data-price="99">وسط - 99ج</button><button class="size-btn" data-price="160">كبير - 160ج</button><button class="size-btn" data-price="300">جامبو - 300ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="بيتزا مشروم"><div class="item-name">مشروم</div><div class="sizes"><button class="size-btn" data-price="70">وسط - 70ج</button><button class="size-btn" data-price="100">كبير - 100ج</button><button class="size-btn" data-price="150">جامبو - 150ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+        </div>
+
+        <div class="category" id="fatayer">
+            <h2>🥟 فطيرة عمك دلع</h2>
+            <div class="category-note">💡 إضافة وش موتزاريلا أو بيض 20 جنيه</div>
+            <div class="item" data-name="فطيرة سجق+جبن"><div class="item-name">سجق + جبن</div><div class="sizes"><button class="size-btn" data-price="80">وسط - 80ج</button><button class="size-btn" data-price="175">كبير - 175ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة بسطرمة"><div class="item-name">بسطرمة</div><div class="sizes"><button class="size-btn" data-price="95">وسط - 95ج</button><button class="size-btn" data-price="220">كبير - 220ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة عشاق الجبن"><div class="item-name">عشاق الجبن</div><div class="sizes"><button class="size-btn" data-price="95">وسط - 95ج</button><button class="size-btn" data-price="220">كبير - 220ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة فراخ"><div class="item-name">فراخ</div><div class="sizes"><button class="size-btn" data-price="95">وسط - 95ج</button><button class="size-btn" data-price="240">كبير - 240ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة سجق أو بسطرمة كيري"><div class="item-name">سجق أو بسطرمة كيري</div><div class="sizes"><button class="size-btn" data-price="115">وسط - 115ج</button><button class="size-btn" data-price="240">كبير - 240ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة فراخ+مشروم"><div class="item-name">فراخ + مشروم</div><div class="sizes"><button class="size-btn" data-price="120">وسط - 120ج</button><button class="size-btn" data-price="250">كبير - 250ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة فراخ+بسطرمة"><div class="item-name">فراخ + بسطرمة</div><div class="sizes"><button class="size-btn" data-price="120">وسط - 120ج</button><button class="size-btn" data-price="255">كبير - 255ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة مشكل لحوم"><div class="item-name">مشكل لحوم</div><div class="sizes"><button class="size-btn" data-price="99">وسط - 99ج</button><button class="size-btn" data-price="255">كبير - 255ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة تونة"><div class="item-name">تونة</div><div class="sizes"><button class="size-btn" data-price="110">وسط - 110ج</button><button class="size-btn" data-price="255">كبير - 255ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة جمبري"><div class="item-name">جمبري</div><div class="sizes"><button class="size-btn" data-price="200">وسط - 200ج</button><button class="size-btn" data-price="350">كبير - 350ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة فواكه البحر"><div class="item-name">فواكه البحر</div><div class="sizes"><button class="size-btn" data-price="200">وسط - 200ج</button><button class="size-btn" data-price="350">كبير - 350ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة حلوة كاستر ولبن وسمنة"><div class="item-name">فطيرة حلوة كاستر ولبن وسمنة</div><div class="item-price">40 ج</div><button class="add-btn" onclick="addItem(this, 40)">إضافة</button></div>
+            <div class="item" data-name="فطيرة كاستر+شوكولاتة"><div class="item-name">كاستر + شوكولاتة</div><div class="sizes"><button class="size-btn" data-price="80">وسط - 80ج</button><button class="size-btn" data-price="150">كبير - 150ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="فطيرة قشطة وعسل"><div class="item-name">قشطة وعسل</div><div class="sizes"><button class="size-btn" data-price="70">وسط - 70ج</button><button class="size-btn" data-price="150">كبير - 150ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+        </div>
+
+        <div class="category" id="sandwich">
+            <h2>🌯 سندوتش دلع كرشك</h2>
+            <div class="item" data-name="سندوتش بطاطس كاتشب+تومية"><div class="item-name">بطاطس كاتشب + تومية</div><div class="sizes"><button class="size-btn" data-price="25">سوري - 25ج</button><button class="size-btn" data-price="35">نص متر - 35ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس+موتزاريلا"><div class="item-name">بطاطس + موتزاريلا</div><div class="sizes"><button class="size-btn" data-price="30">سوري - 30ج</button><button class="size-btn" data-price="55">نص متر - 55ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس ميكس جبن"><div class="item-name">بطاطس ميكس جبن</div><div class="sizes"><button class="size-btn" data-price="35">سوري - 35ج</button><button class="size-btn" data-price="60">نص متر - 60ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس سجق"><div class="item-name">بطاطس سجق</div><div class="sizes"><button class="size-btn" data-price="35">سوري - 35ج</button><button class="size-btn" data-price="80">نص متر - 80ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس كفتة"><div class="item-name">بطاطس كفتة</div><div class="sizes"><button class="size-btn" data-price="50">سوري - 50ج</button><button class="size-btn" data-price="120">نص متر - 120ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس بانيه"><div class="item-name">بطاطس بانيه</div><div class="sizes"><button class="size-btn" data-price="50">سوري - 50ج</button><button class="size-btn" data-price="90">نص متر - 90ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس فراخ شاورما"><div class="item-name">بطاطس فراخ شاورما</div><div class="sizes"><button class="size-btn" data-price="60">سوري - 60ج</button><button class="size-btn" data-price="180">نص متر - 180ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس بسطرمة"><div class="item-name">بطاطس بسطرمة</div><div class="sizes"><button class="size-btn" data-price="60">سوري - 60ج</button><button class="size-btn" data-price="120">نص متر - 120ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس استربس أو كرسبي"><div class="item-name">بطاطس استربس أو كرسبي</div><div class="sizes"><button class="size-btn" data-price="60">سوري - 60ج</button><button class="size-btn" data-price="130">نص متر - 130ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس كفتة مشوي"><div class="item-name">بطاطس كفتة مشوي</div><div class="sizes"><button class="size-btn" data-price="50">سوري - 50ج</button><button class="size-btn" data-price="120">نص متر - 120ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس مشكل لحوم"><div class="item-name">بطاطس مشكل لحوم</div><div class="sizes"><button class="size-btn" data-price="70">سوري - 70ج</button><button class="size-btn" data-price="140">نص متر - 140ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش فاهيتا فراخ هالبينو"><div class="item-name">فاهيتا فراخ هالبينو</div><div class="sizes"><button class="size-btn" data-price="55">سوري - 55ج</button><button class="size-btn" data-price="125">نص متر - 125ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس جبنة تركي"><div class="item-name">بطاطس جبنة تركي</div><div class="sizes"><button class="size-btn" data-price="40">سوري - 40ج</button><button class="size-btn" data-price="95">نص متر - 95ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس شيش طاووق"><div class="item-name">بطاطس شيش طاووق</div><div class="sizes"><button class="size-btn" data-price="50">سوري - 50ج</button><button class="size-btn" data-price="150">نص متر - 150ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+            <div class="item" data-name="سندوتش بطاطس سجق فراخ"><div class="item-name">بطاطس سجق فراخ</div><div class="sizes"><button class="size-btn" data-price="60">سوري - 60ج</button><button class="size-btn" data-price="130">نص متر - 130ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
+        </div>
+
+        <div class="category" id="crepe">
+            <h2>🥞 كريب عمك دلع</h2>
+            <div class="category-note">💡 إضافة وش كريب الكونو 15 جنيه</div>
+            <div class="item" data-name="كريب سجق لحمة"><div class="item-name">سجق لحمة</div><div class="item-price">60 ج</div><button class="add-btn" onclick="addItem(this, 60)">إضافة</button></div>
+            <div class="item" data-name="كريب سجق صوابع مخصوص"><div class="item-name">سجق صوابع مخصوص</div><div class="item-price">80 ج</div><button class="add-btn" onclick="addItem(this, 80)">إضافة</button></div>
+            <div class="item" data-name="كريب بطاطس+موتزاريلا"><div class="item-name">بطاطس + موتزاريلا</div><div class="item-price">50 ج</div><button class="add-btn" onclick="addItem(this, 50)">إضافة</button></div>
+            <div class="item" data-name="كريب بسطرمة"><div class="item-name">بسطرمة</div><div class="item-price">80 ج</div><button class="add-btn" onclick="addItem(this, 80)">إضافة</button></div>
+            <div class="item" data-name="كريب فراخ شاورما"><div class="item-name">فراخ شاورما</div><div class="item-price">90 ج</div><button class="add-btn" onclick="addItem(this, 90)">إضافة</button></div>
+            <div class="item" data-name="كريب فراخ باربكيو أو رانش"><div class="item-name">فراخ باربكيو أو رانش</div><div class="item-price">90 ج</div><button class="add-btn" onclick="addItem(this, 90)">إضافة</button></div>
+            <div class="item" data-name="كريب كرسبي أو استربس"><div class="item-name">كرسبي أو استربس</div><div class="item-price">99 ج</div><button class="add-btn" onclick="addItem(this, 99)">إضافة</button></div>
+            <div class="item" data-name="كريب مشكل لحوم"><div class="item-name">مشكل لحوم</div><div class="item-price">99 ج</div><button class="add-btn" onclick="addItem(this, 99)">إضافة</button></div>
+            <div class="item" data-name="كريب مشكل جبن"><div class="item-name">مشكل جبن</div><div class="item-price">60 ج</div><button class="add-btn" onclick="addItem(this, 60)">إضافة</button></div>
+            <div class="item" data-name="كريب جمبري أو فواكه البحر"><div class="item-name">جمبري أو فواكه البحر</div><div class="item-price">150 ج</div><button class="add-btn" onclick="addItem(this, 150)">إضافة</button></div>
+        </div>
+
+        <div class="category" id="saroukh">
+            <h2>🚀 صاروخ القلبوظة (اختراع جديد!)</h2>
+            <div class="item" data-name="صاروخ سجق"><div class="item-name">سجق</div><div class="item-price">90 ج</div><button class="add-btn" onclick="addItem(this, 90)">إضافة</button></div>
+            <div class="item" data-name="صاروخ فراخ شاورما"><div class="item-name">فراخ شاورما</div><div class="item-price">100 ج</div><button class="add-btn" onclick="addItem(this, 100)">إضافة</button></div>
+            <div class="item" data-name="صاروخ بسطرمة"><div class="item-name">بسطرمة</div><div class="item-price">100 ج</div><button class="add-btn" onclick="addItem(this, 100)">إضافة</button></div>
+            <div class="item" data-name="صاروخ فراخ+بسطرمة"><div class="item-name">فراخ + بسطرمة</div><div class="item-price">140 ج</div><button class="add-btn" onclick="addItem(this, 140)">إضافة</button></div>
+            <div class="item" data-name="صاروخ سجق وبسطرمة وفراخ"><div class="item-name">سجق وبسطرمة وفراخ</div><div class="item-price">150 ج</div><button class="add-btn" onclick="addItem(this, 150)">إضافة</button></div>
+            <div class="item" data-name="صاروخ استربس"><div class="item-name">استربس</div><div class="item-price">150 ج</div><button class="add-btn" onclick="addItem(this, 150)">إضافة</button></div>
+            <div class="item" data-name="صاروخ تونة"><div class="item-name">تونة</div><div class="item-price">150 ج</div><button class="add-btn" onclick="addItem(this, 150)">إضافة</button></div>
+            <div class="item" data-name="صاروخ ميكس جبن"><div class="item-name">ميكس جبن</div><div class="item-price">90 ج</div><button class="add-btn" onclick="addItem(this, 90)">إضافة</button></div>
+            <div class="item" data-name="صاروخ جمبري فواكه البحر"><div class="item-name">جمبري فواكه البحر</div><div class="item-price">180 ج</div><button class="add-btn" onclick="addItem(this, 180)">إضافة</button></div>
+            <div class="item" data-name="صاروخ دلع كرشك"><div class="item-name">دلع كرشك</div><div class="item-price">150 ج</div><button class="add-btn" onclick="addItem(this, 150)">إضافة</button></div>
+        </div>
+
+        <div class="category" id="pasta">
+            <h2>🍝 طواجن مكرونات</h2>
+            <div class="item" data-name="طاجن سجق"><div class="item-name">سجق</div><div class="item-price">70 ج</div><button class="add-btn" onclick="addItem(this, 70)">إضافة</button></div>
+            <div class="item" data-name="طاجن فراخ"><div class="item-name">فراخ</div><div class="item-price">85 ج</div><button class="add-btn" onclick="addItem(this, 85)">إضافة</button></div>
+            <div class="item" data-name="طاجن كبدة بالبشاميل"><div class="item-name">كبدة بالبشاميل</div><div class="item-price">85 ج</div><button class="add-btn" onclick="addItem(this, 85)">إضافة</button></div>
+            <div class="item" data-name="طاجن بسطرمة"><div class="item-name">بسطرمة</div><div class="item-price">90 ج</div><button class="add-btn" onclick="addItem(this, 90)">إضافة</button></div>
+            <div class="item" data-name="طاجن فراخ مشروم"><div class="item-name">فراخ مشروم</div><div class="item-price">95 ج</div><button class="add-btn" onclick="addItem(this, 95)">إضافة</button></div>
+            <div class="item" data-name="طاجن مشكل لحوم"><div class="item-name">مشكل لحوم</div><div class="item-price">99 ج</div><button class="add-btn" onclick="addItem(this, 99)">إضافة</button></div>
+            <div class="item" data-name="طاجن مشكل جبن"><div class="item-name">مشكل جبن</div><div class="item-price">70 ج</div><button class="add-btn" onclick="addItem(this, 70)">إضافة</button></div>
+            <div class="item" data-name="طاجن استربس"><div class="item-name">استربس</div><div class="item-price">99 ج</div><button class="add-btn" onclick="addItem(this, 99)">إضافة</button></div>
+            <div class="item" data-name="طاجن مفروم"><div class="item-name">مفروم</div><div class="item-price">90 ج</div><button class="add-btn" onclick="addItem(this, 90)">إضافة</button></div>
+            <div class="item" data-name="طاجن جمبري"><div class="item-name">جمبري</div><div class="item-price">150 ج</div><button class="add-btn" onclick="addItem(this, 150)">إضافة</button></div>
+        </div>
+
+        <div class="category" id="extras">
+            <h2>➕ الإضافات الجانبية</h2>
+            <div class="item" data-name="هريسة"><div class="item-name">هريسة</div><div class="item-price">5 ج</div><button class="add-btn" onclick="addItem(this, 5)">إضافة</button></div>
+            <div class="item" data-name="باربكيو"><div class="item-name">باربكيو</div><div class="item-price">10 ج</div><button class="add-btn" onclick="addItem(this, 10)">إضافة</button></div>
+            <div class="item" data-name="تومية"><div class="item-name">تومية</div><div class="item-price">5 ج</div><button class="add-btn" onclick="addItem(this, 5)">إضافة</button></div>
+            <div class="item" data-name="رانش"><div class="item-name">رانش</div><div class="item-price">10 ج</div><button class="add-btn" onclick="addItem(this, 10)">إضافة</button></div>
+            <div class="item" data-name="كاتشب"><div class="item-name">كاتشب</div><div class="item-price">5 ج</div><button class="add-btn" onclick="addItem(this, 5)">إضافة</button></div>
+            <div class="item" data-name="عيش كريب"><div class="item-name">عيش كريب</div><div class="item-price">5 ج</div><button class="add-btn" onclick="addItem(this, 5)">إضافة</button></div>
+            <div class="item" data-name="عيش سوري"><div class="item-name">عيش سوري</div><div class="item-price">4 ج</div><button class="add-btn" onclick="addItem(this, 4)">إضافة</button></div>
+            <div class="item" data-name="باكت بطاطس"><div class="item-name">باكت بطاطس</div><div class="item-price">15 ج</div><button class="add-btn" onclick="addItem(this, 15)">إضافة</button></div>
+            <div class="item" data-name="باكت بطاطس كبير"><div class="item-name">باكت بطاطس كبير</div><div class="item-price">30 ج</div><button class="add-btn" onclick="addItem(this, 30)">إضافة</button></div>
+            <div class="item" data-name="قطعة كرسبي"><div class="item-name">قطعة كرسبي</div><div class="item-price">40 ج</div><button class="add-btn" onclick="addItem(this, 40)">إضافة</button></div>
+            <div class="item" data-name="إضافة بطاطس"><div class="item-name">إضافة بطاطس</div><div class="item-price">10 ج</div><button class="add-btn" onclick="addItem(this, 10)">إضافة</button></div>
+            <div class="item" data-name="جبنة تركي"><div class="item-name">جبنة تركي</div><div class="item-price">20 ج</div><button class="add-btn" onclick="addItem(this, 20)">إضافة</button></div>
+            <div class="item" data-name="مشروم"><div class="item-name">مشروم</div><div class="item-price">25 ج</div><button class="add-btn" onclick="addItem(this, 25)">إضافة</button></div>
+            <div class="item" data-name="سجق"><div class="item-name">سجق</div><div class="item-price">35 ج</div><button class="add-btn" onclick="addItem(this, 35)">إضافة</button></div>
+            <div class="item" data-name="صوص شيدر"><div class="item-name">صوص شيدر</div><div class="item-price">25 ج</div><button class="add-btn" onclick="addItem(this, 25)">إضافة</button></div>
+            <div class="item" data-name="حشو أطراف بيتزا"><div class="item-name">حشو أطراف بيتزا</div><div class="item-price">35 ج</div><button class="add-btn" onclick="addItem(this, 35)">إضافة</button></div>
+            <div class="item" data-name="حشو أطراف كبير"><div class="item-name">حشو أطراف كبير</div><div class="item-price">60 ج</div><button class="add-btn" onclick="addItem(this, 60)">إضافة</button></div>
+            <div class="item" data-name="إضافة فراخ"><div class="item-name">إضافة فراخ</div><div class="item-price">40 ج</div><button class="add-btn" onclick="addItem(this, 40)">إضافة</button></div>
+            <div class="item" data-name="إضافة بسطرمة"><div class="item-name">إضافة بسطرمة</div><div class="item-price">40 ج</div><button class="add-btn" onclick="addItem(this, 40)">إضافة</button></div>
+            <div class="item" data-name="إضافة موتزاريلا"><div class="item-name">إضافة موتزاريلا</div><div class="item-price">35 ج</div><button class="add-btn" onclick="addItem(this, 35)">إضافة</button></div>
+            <div class="item" data-name="كيلو موتزاريلا"><div class="item-name">كيلو موتزاريلا</div><div class="item-price">200 ج</div><button class="add-btn" onclick="addItem(this, 200)">إضافة</button></div>
+        </div>
+    </div>
+
+    <div id="cart" class="cart-float hidden" onclick="openCheckout()">
+        <div class="cart-count" id="cart-count">0</div>
+        <div class="cart-total" id="cart-total">0 ج</div>
+        <span>🛒 عرض السلة</span>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 إتمام الطلب</h2>
+                <button class="close-btn" onclick="closeCheckout()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="modal-cart"></div>
+                <div class="total-row">الإجمالي: <span id="modal-total">0</span> جنيه</div>
+                <form onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>الاسم *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الموبايل *</label>
+                        <input type="tel" id="phone" required pattern="[0-9]{11}">
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان بالتفصيل *</label>
+                        <textarea id="address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>ملاحظات إضافية</label>
+                        <textarea id="notes"></textarea>
+                    </div>
+                    <button type="submit" class="whatsapp-submit">📱 إرسال الطلب عبر واتساب</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h3>🍕 دلع كرشك</h3>
+        <p>المراكبية المستجدة - شارع المنايفة بجوار مسجد الهدى والنور</p>
+        <p>كفر الدوار</p>
+        <p style="margin-top: 10px;">📞 01281126472</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                const price = this.dataset.price;
+                this.closest('.item').querySelector('.item-price').textContent = price + ' ج';
+            });
+        });
+
+        function addItem(btn, fixedPrice) {
+            const item = btn.closest('.item');
+            const name = item.dataset.name;
+            let price = fixedPrice;
+            let size = '';
+
+            if (!fixedPrice) {
+                const selected = item.querySelector('.size-btn.selected');
+                if (!selected) {
+                    alert('اختر الحجم أولاً');
+                    return;
+                }
+                price = parseInt(selected.dataset.price);
+                size = ' (' + selected.textContent.split(' - ')[0] + ')';
+            }
+
+            cart.push({ name: name + size, price });
+            updateCart();
+            btn.textContent = '✓ تمت الإضافة';
+            setTimeout(() => btn.textContent = 'إضافة', 1000);
+        }
+
+        function updateCart() {
+            const count = cart.length;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-count').textContent = count;
+            document.getElementById('cart-total').textContent = total + ' ج';
+            document.getElementById('cart').classList.toggle('hidden', count === 0);
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) return;
+
+            const modalCart = document.getElementById('modal-cart');
+            modalCart.innerHTML = '';
+
+            cart.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">${item.price} ج</div>
+                    <button class="remove-btn" onclick="removeItem(${idx})">حذف</button>
+                `;
+                modalCart.appendChild(div);
+            });
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('modal-total').textContent = total;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeCheckout() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            updateCart();
+            if (cart.length === 0) {
+                closeCheckout();
+            } else {
+                openCheckout();
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const notes = document.getElementById('notes').value;
+
+            let message = '🍕 *طلب جديد من دلع كرشك*\n\n';
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `📱 *الموبايل:* ${phone}\n`;
+            message += `📍 *العنوان:* ${address}\n\n`;
+            message += '*الطلب:*\n';
+            message += '━━━━━━━━━━━━━━\n';
+
+            const items = {};
+            cart.forEach(item => {
+                const key = item.name + '|' + item.price;
+                items[key] = (items[key] || 0) + 1;
+            });
+
+            for (let key in items) {
+                const [itemName, itemPrice] = key.split('|');
+                message += `${items[key]}x ${itemName} - ${itemPrice}ج\n`;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            message += '━━━━━━━━━━━━━━\n';
+            message += `💰 *الإجمالي: ${total} جنيه*`;
+
+            if (notes) {
+                message += `\n\n📝 *ملاحظات:* ${notes}`;
+            }
+
+            const url = `https://wa.me/201281126472?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function scrollToCategory(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function filterItems() {
+            const query = document.getElementById('search').value.toLowerCase();
+            document.querySelectorAll('.item').forEach(item => {
+                const name = item.dataset.name.toLowerCase();
+                item.style.display = name.includes(query) ? '' : 'none';
+            });
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeCheckout();
+        });
+    </script>
+</body>
+</html>
