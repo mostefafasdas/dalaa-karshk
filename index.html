@@ -75,7 +75,7 @@
         <input type="text" id="search" placeholder="ابحث عن أي صنف..." oninput="filterItems()">
     </div>
 
-    <div class="tabs">
+    <div class="tabs">`n<button class="tab-btn" onclick="showCategory('offers', this)">🔥 عروض</button>
         <div class="tab active" onclick="scrollToCategory('pizza')">بيتزا</div>
         <div class="tab" onclick="scrollToCategory('fatayer')">فطائر</div>
         <div class="tab" onclick="scrollToCategory('sandwich')">سندوتشات</div>
@@ -86,7 +86,20 @@
     </div>
 
     <div class="menu">
-        <div class="category" id="pizza">
+        <div class="category" id="offers" style="display:block;">
+  <div class="category-header">🔥 عروض وبوكسات دلع كرشك</div>
+  <div class="item" data-name="عرض الصحاب 2 بيتزا وسط بيبسي">
+    <div class="item-name">عرض الصحاب (2 بيتزا وسط + لتر بيبسي)</div>
+    <div class="sizes"><button class="size-btn active" data-price="140">العرض - 140ج</button></div>
+    <div class="price-add"><div class="item-price">140ج</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div>
+  </div>
+  <div class="item" data-name="بوكس القلبوظة 2 صاروخ بطاطس">
+    <div class="item-name">بوكس القلبوظة (2 صاروخ قلبوظة + باكت بطاطس)</div>
+    <div class="sizes"><button class="size-btn active" data-price="195">البوكس - 195ج</button></div>
+    <div class="price-add"><div class="item-price">195ج</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div>
+  </div>
+</div>
+<div class="category" id="pizza">
             <h2>🍕 بيتزا عمك دلع</h2>
             <div class="category-note">💡 يمكنك إضافة ربع كيلو موتزاريلا إضافية بـ 50 جنيه</div>
             <div class="item" data-name="بيتزا مارجريتا"><div class="item-name">مارجريتا</div><div class="sizes"><button class="size-btn" data-price="60">وسط - 60ج</button><button class="size-btn" data-price="85">كبير - 85ج</button><button class="size-btn" data-price="140">جامبو - 140ج</button></div><div class="price-add"><div class="item-price">-</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div></div>
@@ -406,3 +419,5 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
+
