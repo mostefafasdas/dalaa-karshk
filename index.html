@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -63,7 +63,7 @@
             .cart-float { width: 90%; left: 5%; transform: none; }
         }
     </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#e63946"></head>
 <body>
     <header>
         <h1>🍕 دلع كرشك</h1>
@@ -392,5 +392,17 @@
             if (e.target === this) closeCheckout();
         });
     </script>
+<button id="pwaInstallBtn" style="display:none;position:fixed;top:12px;left:12px;z-index:9999;background:#e63946;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);">📲 تثبيت التطبيق</button>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('pwaInstallBtn').style.display = 'block';
+});
+document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; document.getElementById('pwaInstallBtn').style.display = 'none'; }
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+﻿{
+  "name": "مطعم دلع كرشك - كفر الدوار",
+  "short_name": "دلع كرشك",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#e63946",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
