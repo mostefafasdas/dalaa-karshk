@@ -1,11 +1,11 @@
 ﻿{
   "name": "مطعم دلع كرشك - كفر الدوار",
   "short_name": "دلع كرشك",
-  "start_url": "/dalaa-karshk/",
-  "scope": "/dalaa-karshk/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1a1a1a",
-  "theme_color": "#e63946",
+  "theme_color": "#d32f2f",
   "orientation": "portrait",
   "icons": [
     {
