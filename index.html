@@ -268,12 +268,42 @@
     grid-column: 1 / -1;
   }
 </style>
+<style>
+  .modal-content, #cartModal > div, .cart-modal-content, [id*="cart" i] > div, [class*="modal" i] > div {
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+    border: 1px solid #333 !important;
+  }
+  input, textarea, select {
+    background-color: #2a2a2a !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #aaa !important;
+  }
+  label {
+    color: #f1f1f1 !important;
+  }
+  /* توسيط مربع مشروم وأي مربع فردي أخير */
+  .category .item:last-child:nth-child(even),
+  .category .item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .category .item:last-child {
+    grid-column: 1 / -1;
+  }
+  /* منع أزرار القسم من التمدد الكامل إلا لو كانت فردية */
+  .category .item:not(:last-child) {
+    grid-column: auto !important;
+  }
+</style>
 </head>
-<body>
+<body class="dark-mode">
 <div style="background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:center;gap:16px;align-items:center;border-bottom:2px solid #d32f2f;position:sticky;top:0;z-index:9999;flex-wrap:wrap;">
   <span style="font-size:0.9rem;font-weight:bold;">📱 اطلب أسرع من تطبيق دلع كرشك</span>
   <button onclick="installDalaaApp()" style="background:#d32f2f;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-size:0.85rem;font-weight:bold;cursor:pointer;">📲 تثبيت التطبيق</button>
-  <button id="darkModeBtn" onclick="toggleDarkMode()" style="background:#333;color:#fff;border:1px solid #555;padding:6px 12px;border-radius:20px;font-size:0.85rem;font-weight:bold;cursor:pointer;">🌙 ليلي</button>
+  
 <script>
 function toggleDarkMode() {
   document.body.classList.toggle('dark-mode');
@@ -681,7 +711,7 @@ function installDalaaApp() {
         });
     </script>
 <button id="pwaInstallBtn" style="display:none;position:fixed;top:12px;left:12px;z-index:9999;background:#e63946;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);">📲 تثبيت التطبيق</button>
-  <button id="darkModeBtn" onclick="toggleDarkMode()" style="background:#333;color:#fff;border:1px solid #555;padding:6px 12px;border-radius:20px;font-size:0.85rem;font-weight:bold;cursor:pointer;">🌙 ليلي</button>
+  
 <script>
 function toggleDarkMode() {
   document.body.classList.toggle('dark-mode');
@@ -796,6 +826,7 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
 
 
