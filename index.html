@@ -574,7 +574,7 @@ function installDalaaApp() {
             </div>
             <div class="modal-body">
                 <div class="cart-items" id="modal-cart"></div>
-                <div class="total-row">الإجمالي: <span id="modal-total">0</span> جنيه</div>
+                <div class="total-row">الإجمالي: <span id="modal-total">0</span> جنيه <span style="display:block;font-size:0.8rem;color:#aaa;font-weight:normal;margin-top:4px;">(+ مصاريف التوصيل حسب المنطقة)</span></div>
                 <form onsubmit="submitOrder(event)">
                     <div class="form-group">
                         <label>الاسم *</label>
@@ -711,7 +711,7 @@ function installDalaaApp() {
 
             const total = cart.reduce((sum, item) => sum + item.price, 0);
             message += '━━━━━━━━━━━━━━\n';
-            message += `💰 *الإجمالي: ${total} جنيه*`;
+            message += `💰 *الإجمالي: ${total} جنيه <span style="display:block;font-size:0.8rem;color:#aaa;font-weight:normal;margin-top:4px;">(+ مصاريف التوصيل حسب المنطقة)</span>*`;
 
             if (notes) {
                 message += `\n\n📝 *ملاحظات:* ${notes}`;
@@ -866,6 +866,7 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+
 
 
 
