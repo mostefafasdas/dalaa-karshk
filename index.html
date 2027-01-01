@@ -145,6 +145,40 @@
     background: #fff5f5;
   }
 </style>
+<style>
+  #offers {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  #offers .category-header,
+  #offers #offer-countdown {
+    grid-column: 1 / -1;
+  }
+  #offers .item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 !important;
+    padding: 12px !important;
+    border-right: none !important;
+    border-top: 4px solid #d32f2f !important;
+    text-align: center;
+  }
+  #offers .item-name {
+    font-size: 0.92rem !important;
+    line-height: 1.4;
+  }
+  #offers .price-add {
+    flex-direction: column;
+    gap: 8px;
+  }
+  #offers .add-btn {
+    width: 100%;
+    padding: 7px 0 !important;
+  }
+</style>
 </head>
 <body>
 <div style="background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:center;gap:16px;align-items:center;border-bottom:2px solid #d32f2f;position:sticky;top:0;z-index:9999;flex-wrap:wrap;">
@@ -642,6 +676,7 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
 
 
