@@ -412,10 +412,13 @@ function installDalaaApp() {
     <div class="price-add"><div class="item-price">99ج</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div>
   </div>
 
-  <div class="item" data-name="الرابع علينا 3 ساندوتش سوري سجق او فراخ والرابع هدية">
-    <div class="item-name">الرابع علينا (خد 3 ساندوتش سوري سجق أو فراخ + الرابع هدية)</div>
-    <div class="sizes"><button class="size-btn active" data-price="0">اطلب العرض</button></div>
-    <div class="price-add"><div class="item-price">حسب الاختيار</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div>
+  <div class="item" data-name="عرض الرابع علينا (3 سوري + الرابع هدية)">
+    <div class="item-name">الرابع علينا (خد 3 ساندوتش سوري + الرابع هدية)</div>
+    <div class="sizes">
+      <button class="size-btn active" data-price="135">3 سوري سجق + الرابع هدية - 135ج</button>
+      <button class="size-btn" data-price="150">3 سوري فراخ + الرابع هدية - 150ج</button>
+    </div>
+    <div class="price-add"><div class="item-price">يبدأ من 135ج</div><button class="add-btn" onclick="addItem(this)">إضافة</button></div>
   </div>
 
   <div class="item" data-name="عرض الصحاب 4 كريب سجق">
@@ -852,6 +855,7 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
 
 
