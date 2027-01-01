@@ -298,6 +298,32 @@
     grid-column: auto !important;
   }
 </style>
+<style>
+  /* تلوين كبسولة السلة العائمة بالأسفل بالأخضر الغامق ليظهر نص "عرض السلة" بوضوح */
+  #cartBar, .cart-bar, [id*="cartBar" i], [class*="cart-bar" i], div[style*="bottom: 20px"], div[style*="bottom:20px"] {
+    background: #2e7d32 !important;
+    color: #fff !important;
+    border: 2px solid #4caf50 !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6) !important;
+  }
+  /* إخفاء أي زر تثبيت قديم خارج الشريط العلوي */
+  body > button:first-of-type {
+    display: none !important;
+  }
+</style>
+<style>
+  /* تلوين كبسولة السلة العائمة بالأسفل بالأخضر الغامق ليظهر نص "عرض السلة" بوضوح */
+  #cartBar, .cart-bar, [id*="cartBar" i], [class*="cart-bar" i], div[style*="bottom: 20px"], div[style*="bottom:20px"] {
+    background: #2e7d32 !important;
+    color: #fff !important;
+    border: 2px solid #4caf50 !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6) !important;
+  }
+  /* إخفاء أي زر تثبيت قديم خارج الشريط العلوي */
+  body > button:first-of-type {
+    display: none !important;
+  }
+</style>
 </head>
 <body class="dark-mode">
 <div style="background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:center;gap:16px;align-items:center;border-bottom:2px solid #d32f2f;position:sticky;top:0;z-index:9999;flex-wrap:wrap;">
@@ -826,6 +852,8 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
+
 
 
 
