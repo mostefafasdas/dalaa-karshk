@@ -853,8 +853,20 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
   };
 })();
 </script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('div, button').forEach(el => {
+    if (el.textContent.includes('عرض السلة') && el.children.length <= 4) {
+      el.style.setProperty('background', '#2e7d32', 'important');
+      el.style.setProperty('color', '#ffffff', 'important');
+      el.style.setProperty('border', '2px solid #4caf50', 'important');
+    }
+  });
+});
+</script>
 </body>
 </html>
+
 
 
 
