@@ -217,6 +217,52 @@
     border-top-color: #333 !important;
   }
 </style>
+<style>
+  .category {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .category > *:not(.item) {
+    grid-column: 1 / -1;
+  }
+  .category .item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 !important;
+    padding: 12px !important;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    border-top: 3px solid #d32f2f !important;
+    text-align: center;
+    background: #fff;
+  }
+  body.dark-mode .category .item {
+    background: #1e1e1e !important;
+    border-color: #333 !important;
+  }
+  .category .item-name {
+    font-size: 0.95rem !important;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .category .price-add {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #eee;
+  }
+  body.dark-mode .category .price-add {
+    border-top-color: #333 !important;
+  }
+  .category .add-btn {
+    width: 100%;
+    padding: 7px 0 !important;
+  }
+</style>
 </head>
 <body>
 <div style="background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:center;gap:16px;align-items:center;border-bottom:2px solid #d32f2f;position:sticky;top:0;z-index:9999;flex-wrap:wrap;">
@@ -745,6 +791,7 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
 
 
