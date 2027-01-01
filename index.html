@@ -263,6 +263,11 @@
     padding: 7px 0 !important;
   }
 </style>
+<style>
+  .category .item:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+</style>
 </head>
 <body>
 <div style="background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:center;gap:16px;align-items:center;border-bottom:2px solid #d32f2f;position:sticky;top:0;z-index:9999;flex-wrap:wrap;">
@@ -276,7 +281,7 @@ function toggleDarkMode() {
   localStorage.setItem('dalaaDark', isDark ? '1' : '0');
   document.getElementById('darkModeBtn').textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
 }
-if (localStorage.getItem('dalaaDark') === '1') {
+if (localStorage.getItem('dalaaDark') !== '0') {
   document.body.classList.add('dark-mode');
   window.addEventListener('DOMContentLoaded', () => {
     const b = document.getElementById('darkModeBtn');
@@ -684,7 +689,7 @@ function toggleDarkMode() {
   localStorage.setItem('dalaaDark', isDark ? '1' : '0');
   document.getElementById('darkModeBtn').textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
 }
-if (localStorage.getItem('dalaaDark') === '1') {
+if (localStorage.getItem('dalaaDark') !== '0') {
   document.body.classList.add('dark-mode');
   window.addEventListener('DOMContentLoaded', () => {
     const b = document.getElementById('darkModeBtn');
@@ -791,6 +796,7 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
 
 
