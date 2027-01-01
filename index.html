@@ -179,11 +179,65 @@
     padding: 7px 0 !important;
   }
 </style>
+<style>
+  body.dark-mode {
+    background-color: #121212 !important;
+    color: #f1f1f1 !important;
+  }
+  body.dark-mode .tabs,
+  body.dark-mode .search-box,
+  body.dark-mode #searchInput {
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+    border-color: #333 !important;
+  }
+  body.dark-mode .tab {
+    background-color: #252525 !important;
+    color: #ddd !important;
+  }
+  body.dark-mode .tab.active {
+    background-color: #d32f2f !important;
+    color: #fff !important;
+  }
+  body.dark-mode .item,
+  body.dark-mode #sizeModalBox {
+    background-color: #1e1e1e !important;
+    border-color: #333 !important;
+    color: #fff !important;
+  }
+  body.dark-mode .item-name,
+  body.dark-mode .modal-size-choice {
+    color: #f5f5f5 !important;
+  }
+  body.dark-mode .modal-size-choice {
+    background-color: #2a2a2a !important;
+    border-color: #444 !important;
+  }
+  body.dark-mode .price-add {
+    border-top-color: #333 !important;
+  }
+</style>
 </head>
 <body>
 <div style="background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:center;gap:16px;align-items:center;border-bottom:2px solid #d32f2f;position:sticky;top:0;z-index:9999;flex-wrap:wrap;">
   <span style="font-size:0.9rem;font-weight:bold;">📱 اطلب أسرع من تطبيق دلع كرشك</span>
   <button onclick="installDalaaApp()" style="background:#d32f2f;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-size:0.85rem;font-weight:bold;cursor:pointer;">📲 تثبيت التطبيق</button>
+  <button id="darkModeBtn" onclick="toggleDarkMode()" style="background:#333;color:#fff;border:1px solid #555;padding:6px 12px;border-radius:20px;font-size:0.85rem;font-weight:bold;cursor:pointer;">🌙 ليلي</button>
+<script>
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  localStorage.setItem('dalaaDark', isDark ? '1' : '0');
+  document.getElementById('darkModeBtn').textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+}
+if (localStorage.getItem('dalaaDark') === '1') {
+  document.body.classList.add('dark-mode');
+  window.addEventListener('DOMContentLoaded', () => {
+    const b = document.getElementById('darkModeBtn');
+    if (b) b.textContent = '☀️ نهاري';
+  });
+}
+</script>
 </div>
 <script>
 function installDalaaApp() {
@@ -575,6 +629,22 @@ function installDalaaApp() {
         });
     </script>
 <button id="pwaInstallBtn" style="display:none;position:fixed;top:12px;left:12px;z-index:9999;background:#e63946;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);">📲 تثبيت التطبيق</button>
+  <button id="darkModeBtn" onclick="toggleDarkMode()" style="background:#333;color:#fff;border:1px solid #555;padding:6px 12px;border-radius:20px;font-size:0.85rem;font-weight:bold;cursor:pointer;">🌙 ليلي</button>
+<script>
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  localStorage.setItem('dalaaDark', isDark ? '1' : '0');
+  document.getElementById('darkModeBtn').textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+}
+if (localStorage.getItem('dalaaDark') === '1') {
+  document.body.classList.add('dark-mode');
+  window.addEventListener('DOMContentLoaded', () => {
+    const b = document.getElementById('darkModeBtn');
+    if (b) b.textContent = '☀️ نهاري';
+  });
+}
+</script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
 let deferredPrompt;
@@ -674,6 +744,7 @@ document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
 
 
